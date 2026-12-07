@@ -13,6 +13,7 @@ public class App {
         long total = calculateTotal(orders);
         System.out.println("Total Orders: " + orders.size());
         System.out.println("Sum of Order IDs: " + total);
+        performCPUTask();
     }
 
     public static long calculateTotal(List<Integer> orders) {
@@ -21,5 +22,17 @@ public class App {
             total += order;
         }
         return total;
+    }
+
+    public static void performCPUTask() {
+        long startTime = System.nanoTime();
+        long result = 0;
+        for (int i = 0; i < 100_000_000; i++) {
+            result += i * 2L;
+        }
+        long elapsedTime = System.nanoTime() - startTime;
+
+        System.out.println("Result: " + result);
+        System.out.println("CPU Execution Time: " + elapsedTime / 1_000_000.0 + " ms");
     }
 }
