@@ -6,6 +6,7 @@
 - CPU loop time is measured with `System.nanoTime()` inside `performCPUTask()`.
 - I/O times are measured with `System.nanoTime()` across three application runs.
 - Total application time is measured across three launches after packaging.
+- A supplemental, short JDK Flight Recorder (JFR) run captured execution and GC samples.
 
 ## Results
 
@@ -13,7 +14,7 @@
 |---|---:|---:|
 | CPU task elapsed time | 24.17 ms average (7 runs) | Not changed; no CPU optimization applied |
 | Memory use | Retains 1,000,000 record strings | Processes 1,000,000 records without retaining them |
-| Heap measurement | Not captured numerically | Not captured numerically |
+| Heap measurement | JFR recorded 146.0 MB before GC | No separate optimized-only measurement |
 | I/O write time | 9.56 ms average (unbuffered) | 3.50 ms average (buffered) |
 | Output file size | 158,894 bytes | 158,894 bytes |
 | Total application time | No pre-optimization baseline recorded | 275.02 ms average (3 runs) |
@@ -34,6 +35,10 @@ and system load.
   `BufferedWriter` in these runs.
 - The project uses `long` for the order total to prevent the original `int` overflow.
 
-VisualVM was installed, but no numeric heap profile was captured. The memory comparison
-above is qualitative and should be supplemented with a VisualVM measurement for a
-hardware-specific memory result.
+The short JFR recording sampled `performCPUTask()` twice among four execution samples.
+Its GC summaries recorded heap use up to 146.0 MB before GC and 117.9 MB after the final
+recorded GC, with 252 MB committed. This is a single whole-application capture, not an
+isolated before/after memory benchmark; the optimized memory loop was not profiled
+separately. The recording is available locally at `target/performance-lab.jfr` and is
+git-ignored because it contains machine-specific profiling metadata. VisualVM was
+installed, but no VisualVM screenshot was captured.
