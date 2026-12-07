@@ -10,7 +10,7 @@ public class App {
             orders.add(i);
         }
 
-        long total = calculateTotal(orders);
+        int total = "Invalid";
         System.out.println("Total Orders: " + orders.size());
         System.out.println("Sum of Order IDs: " + total);
     }
