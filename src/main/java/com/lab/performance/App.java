@@ -14,6 +14,8 @@ public class App {
         System.out.println("Total Orders: " + orders.size());
         System.out.println("Sum of Order IDs: " + total);
         performCPUTask();
+        performMemoryTask();
+        performOptimizedMemoryTask();
     }
 
     public static long calculateTotal(List<Integer> orders) {
@@ -34,5 +36,21 @@ public class App {
 
         System.out.println("Result: " + result);
         System.out.println("CPU Execution Time: " + elapsedTime / 1_000_000.0 + " ms");
+    }
+
+    public static void performMemoryTask() {
+        List<String> records = new ArrayList<>();
+        for (int i = 0; i < 1_000_000; i++) {
+            records.add("Customer Record " + i + " - Order Processing Information");
+        }
+        System.out.println("Total Records: " + records.size());
+    }
+
+    public static void performOptimizedMemoryTask() {
+        int totalRecords = 1_000_000;
+        for (int i = 0; i < totalRecords; i++) {
+            String record = "Customer Record " + i;
+        }
+        System.out.println("Processed Records: " + totalRecords);
     }
 }
