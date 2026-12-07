@@ -1,10 +1,13 @@
 package com.lab.performance;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class App {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         List<Integer> orders = new ArrayList<>();
         for (int i = 1; i <= 100_000; i++) {
             orders.add(i);
@@ -16,6 +19,8 @@ public class App {
         performCPUTask();
         performMemoryTask();
         performOptimizedMemoryTask();
+        performIOTask();
+        performOptimizedIOTask();
     }
 
     public static long calculateTotal(List<Integer> orders) {
@@ -52,5 +57,31 @@ public class App {
             String record = "Customer Record " + i;
         }
         System.out.println("Processed Records: " + totalRecords);
+    }
+
+    public static void performIOTask() throws IOException {
+        long startTime = System.nanoTime();
+        try (FileWriter writer = new FileWriter("orders.txt")) {
+            for (int i = 1; i <= 10_000; i++) {
+                writer.write("Order ID: " + i);
+                writer.write(System.lineSeparator());
+            }
+        }
+        long elapsedTime = System.nanoTime() - startTime;
+        System.out.println("I/O Execution Time: " + elapsedTime / 1_000_000.0 + " ms");
+    }
+
+    public static void performOptimizedIOTask() throws IOException {
+        long startTime = System.nanoTime();
+        try (BufferedWriter writer = new BufferedWriter(
+                new FileWriter("orders_optimized.txt"))) {
+            for (int i = 1; i <= 10_000; i++) {
+                writer.write("Order ID: " + i);
+                writer.newLine();
+            }
+        }
+        long elapsedTime = System.nanoTime() - startTime;
+        System.out.println(
+                "Optimized I/O Execution Time: " + elapsedTime / 1_000_000.0 + " ms");
     }
 }
